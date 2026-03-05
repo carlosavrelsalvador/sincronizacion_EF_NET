@@ -1,0 +1,7 @@
+.env
+bin/
+obj/
+artifacts/
+testsprite_tests/tmp/
+*.user
+*.suo

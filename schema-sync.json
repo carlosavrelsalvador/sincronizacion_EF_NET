@@ -1,0 +1,9 @@
+{
+  "excludedTables": [
+    "__EFMigrationsHistory"
+  ],
+  "sensitiveFields": [
+    "PasswordHash",
+    "PasswordSalt"
+  ]
+}

@@ -1,0 +1,40 @@
+name: schema-sync-check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  schema-sync-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore local tools
+        run: dotnet tool restore
+
+      - name: Restore solution
+        run: dotnet restore DummyData.sln
+
+      - name: Build agent
+        run: dotnet build src/DummyData.SchemaSync.Agent/DummyData.SchemaSync.Agent.csproj -c Release --no-restore
+
+      - name: Run schema sync check
+        env:
+          SCHEMA_SYNC_CONNECTION: ${{ secrets.SCHEMA_SYNC_CONNECTION }}
+        run: |
+          dotnet run --project src/DummyData.SchemaSync.Agent -- check \
+            --connection "$SCHEMA_SYNC_CONNECTION" \
+            --report-out "./artifacts"
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: schema-sync-artifacts
+          path: artifacts/

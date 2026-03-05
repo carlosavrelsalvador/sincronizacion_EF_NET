@@ -1,0 +1,21 @@
+@DummyData_HostAddress = http://localhost:5043
+
+GET {{DummyData_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{DummyData_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+GET {{DummyData_HostAddress}}/api/roles
+Accept: application/json
+
+###
+
+GET {{DummyData_HostAddress}}/api/users
+Accept: application/json
+
+###
