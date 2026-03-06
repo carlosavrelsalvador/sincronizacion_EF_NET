@@ -33,7 +33,7 @@ public sealed class DtoGenerator(SchemaSyncConfig config)
             .ToList();
 
         return new GeneratedFile(
-            Path.Combine("Generated", "DTOs", $"{entity.Name}ReadDto.cs"),
+            Path.Combine("dtos", $"{entity.Name}ReadDto.cs"),
             BuildDtoContent(entity.Name, "Read", fields, forUpdate: false));
     }
 
@@ -48,7 +48,7 @@ public sealed class DtoGenerator(SchemaSyncConfig config)
             .ToList();
 
         return new GeneratedFile(
-            Path.Combine("Generated", "DTOs", $"{entity.Name}CreateDto.cs"),
+            Path.Combine("dtos", $"{entity.Name}CreateDto.cs"),
             BuildDtoContent(entity.Name, "Create", fields, forUpdate: false));
     }
 
@@ -64,7 +64,7 @@ public sealed class DtoGenerator(SchemaSyncConfig config)
             .ToList();
 
         return new GeneratedFile(
-            Path.Combine("Generated", "DTOs", $"{entity.Name}UpdateDto.cs"),
+            Path.Combine("dtos", $"{entity.Name}UpdateDto.cs"),
             BuildDtoContent(entity.Name, "Update", fields, forUpdate: true));
     }
 

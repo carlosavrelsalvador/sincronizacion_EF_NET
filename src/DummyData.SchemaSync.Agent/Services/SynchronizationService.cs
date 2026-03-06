@@ -34,18 +34,18 @@ public sealed class SynchronizationService(
 
     public async Task<SyncResult> RunDtoAsync(CliOptions options)
     {
-        var entities = _parser.ParseEntitiesFromDirectory(Path.Combine(_root, "Models"));
+        var entities = _parser.ParseEntitiesFromDirectory(Path.Combine(_root, "models"));
 
         if (entities.Count == 0)
         {
-            var empty = SyncResult.Fail("No entities found in Models directory.");
+            var empty = SyncResult.Fail("No entities found in models directory.");
             await _reportWriter.WriteAsync(options.ReportOut, empty, CancellationToken.None);
             return empty;
         }
 
         var dtos = _dtoGenerator.GenerateDtos(entities, options.Entities);
         var mappers = _mapperGenerator.GenerateMappers(entities, options.Entities);
-        var contractDiff = _contractDiffService.BuildDiff(Path.Combine(_root, "Generated", "DTOs"), dtos);
+        var contractDiff = _contractDiffService.BuildDiff(Path.Combine(_root, "dtos"), dtos);
 
         var updatedFiles = WriteGeneratedFiles(dtos.Concat(mappers));
         var result = new SyncResult(
@@ -78,12 +78,12 @@ public sealed class SynchronizationService(
         }
 
         var scaffoldEntities = _parser.ParseEntitiesFromDirectory(Path.Combine(scaffoldTarget, "Entities"));
-        var currentEntities = _parser.ParseEntitiesFromDirectory(Path.Combine(_root, "Models"));
+        var currentEntities = _parser.ParseEntitiesFromDirectory(Path.Combine(_root, "models"));
 
         var schemaDiff = BuildSchemaDiff(currentEntities, scaffoldEntities);
         var generatedDtos = _dtoGenerator.GenerateDtos(scaffoldEntities, options.Entities);
         var generatedMappers = _mapperGenerator.GenerateMappers(scaffoldEntities, options.Entities);
-        var contractDiff = _contractDiffService.BuildDiff(Path.Combine(_root, "Generated", "DTOs"), generatedDtos);
+        var contractDiff = _contractDiffService.BuildDiff(Path.Combine(_root, "dtos"), generatedDtos);
 
         var warnings = new List<string>();
         if (schemaDiff.AddedEntities.Count == 0 && schemaDiff.RemovedEntities.Count == 0 && schemaDiff.ChangedProperties.Count == 0)
@@ -120,7 +120,7 @@ public sealed class SynchronizationService(
         var entitySource = Path.Combine(scaffoldTarget, "Entities");
         var contextSource = Path.Combine(scaffoldTarget, "DbContext");
 
-        var entityDestination = Path.Combine(_root, "Generated", "Entities");
+        var entityDestination = Path.Combine(_root, "models");
         var contextDestination = Path.Combine(_root, "Generated", "DbContext");
 
         Directory.CreateDirectory(entityDestination);
